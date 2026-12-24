@@ -1,5 +1,8 @@
 import { defineGkdCategories } from '@gkd-kit/define';
 
+// 注意: GKD 里应用规则组的默认启用优先级是
+// 用户配置 > category.enable > group.enable > true
+// 所以「功能类」的 enable 必须是 true，否则组里的 enable:true 不生效。
 export default defineGkdCategories([
   {
     key: 0,
@@ -47,10 +50,10 @@ export default defineGkdCategories([
     enable: false,
   },
   {
-    // 非广告, 点击某些功能按钮（倍速规则属于这一类）
+    // 非广告, 点击某些功能按钮（倍速规则、诊断组都属于这一类）
     key: 9,
     name: '功能类',
-    enable: false,
+    enable: true,
   },
   {
     key: 10,

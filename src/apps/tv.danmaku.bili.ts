@@ -5,7 +5,7 @@ import { defineGkdApp } from '@gkd-kit/define';
 // 1. 去掉 fastQuery，改为全树遍历匹配
 // 2. 每一步显式 action: 'clickCenter'
 // 3. desc 从「③1.25倍速」修正为「③2.0倍速」
-// 4. 追加 4 个「功能类-诊断X」临时排查组（iQOO 不触发时定位卡在哪一步，排查完删除）
+// 4. 追加 2 个临时诊断组：诊断B 测 vid 选择器、诊断T 测文本选择器（排查完删除）
 export default defineGkdApp({
   id: 'tv.danmaku.bili',
   name: '哔哩哔哩',
@@ -71,11 +71,11 @@ export default defineGkdApp({
       ],
     },
 
-    // ===== 以下 4 组为临时诊断组：打开 B站视频后看 GKD「记录」里哪一组有记录 =====
+    // ===== 临时诊断组：打开 B站视频详情页停 3 秒，看 GKD「记录」里哪一条出现 =====
     {
       key: 900,
-      name: '功能类-诊断1-节点存在',
-      desc: '仅判断 video_container 节点是否存在',
+      name: '功能类-诊断B-vid探测',
+      desc: '用 vid 选择器判断节点是否存在（读不到 view id 时不会触发）',
       enable: true,
       actionMaximum: 1,
       resetMatch: 'app',
@@ -89,8 +89,8 @@ export default defineGkdApp({
     },
     {
       key: 901,
-      name: '功能类-诊断2-层级关系',
-      desc: '判断 >2 层级关系是否成立（无 visibleToUser/childCount 限制）',
+      name: '功能类-诊断T-文本探测',
+      desc: '用纯文本选择器 [text="简介"] 判断能否读到页面文字（点击=切到简介页，无害）',
       enable: true,
       actionMaximum: 1,
       resetMatch: 'app',
@@ -98,39 +98,7 @@ export default defineGkdApp({
         {
           key: 0,
           action: 'clickCenter',
-          matches: '[vid="video_container"] >2 [vid="control_container"]',
-        },
-      ],
-    },
-    {
-      key: 902,
-      name: '功能类-诊断3-加visibleToUser',
-      desc: '在诊断2基础上加 visibleToUser=true',
-      enable: true,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
-        {
-          key: 0,
-          action: 'clickCenter',
-          matches:
-            '[vid="video_container"] >2 [vid="control_container"][visibleToUser=true]',
-        },
-      ],
-    },
-    {
-      key: 903,
-      name: '功能类-诊断4-原步骤①单步',
-      desc: '与倍速组步骤①完全相同的选择器，但不带 activityIds / preKeys',
-      enable: true,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
-        {
-          key: 0,
-          action: 'clickCenter',
-          matches:
-            '[vid="video_container"] >2 [vid="control_container"][visibleToUser=true][childCount=0]',
+          matches: '[text="简介"]',
         },
       ],
     },

@@ -6,23 +6,23 @@ import { defineGkdGlobalGroups } from '@gkd-kit/define';
 export default defineGkdGlobalGroups([
   {
     key: 0,
-    name: '功能类-诊断G-全局节点探测',
-    desc: '全局规则能否读到 B站 video_container / 小红书 layer_player 节点',
+    name: '功能类-诊断G-全局文本探测',
+    desc: '全局规则能否读到 B站「简介」/ 小红书「说点什么」文本节点（不依赖 vid）',
     enable: true,
     actionMaximum: 1,
     resetMatch: 'app',
     rules: [
       {
         key: 0,
-        name: 'B站-节点探测',
+        name: 'B站-文本探测',
         action: 'clickCenter',
-        matches: '[vid="video_container"]',
+        matches: '[text="简介"]',
       },
       {
         key: 1,
-        name: '小红书-节点探测',
+        name: '小红书-文本探测',
         action: 'clickCenter',
-        matches: '[vid="layer_player"]',
+        matches: '[text*="说点什么"]',
       },
     ],
   },
@@ -31,6 +31,11 @@ export default defineGkdGlobalGroups([
     name: '功能类-视频自动x2.0倍速-全局',
     desc: 'B站：①视频 ②更多 ③2.0倍速；小红书：长按视频→2.0倍速',
     enable: true,
+    matchAnyApp: false,
+    apps: [
+      { id: 'tv.danmaku.bili', enable: true },
+      { id: 'com.xingin.xhs', enable: true },
+    ],
     actionMaximum: 1,
     resetMatch: 'match',
     actionCd: 3000,
