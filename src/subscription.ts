@@ -2,6 +2,7 @@ import type { RawApp } from '@gkd-kit/api';
 import { defineGkdSubscription } from '@gkd-kit/define';
 import { batchImportApps } from '@gkd-kit/tools';
 import categories from './categories';
+import globalGroups from './globalGroups';
 
 const apps: RawApp[] = await batchImportApps(`${import.meta.dirname}/apps`);
 
@@ -13,6 +14,6 @@ export default defineGkdSubscription({
   checkUpdateUrl: './gkd.version.json5',
   supportUri: 'https://github.com/nishishuine/gkd-speed-x2/issues',
   categories,
-  globalGroups: [],
+  globalGroups,
   apps,
 });
