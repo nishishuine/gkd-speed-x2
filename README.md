@@ -25,18 +25,16 @@ npm run build   # 生成 dist/gkd.json5
 
 改规则后记得同时把 `src/subscription.ts` 里的 `version` 加 1 再 build，GKD 才能识别到更新。
 
-## 部署订阅
+## 订阅地址
 
-把 `dist/` 放到任意静态托管，订阅地址指向 `gkd.json5`，例如：
+仓库：https://github.com/nishishuine/gkd-speed-x2
 
-- Vercel：`vercel --prod`（项目目录选 `dist`，或用根目录 `vercel.json` 重写）
-- GitHub Gist / 仓库 + jsDelivr：
-  `https://fastly.jsdelivr.net/gh/<user>/<repo>@main/dist/gkd.json5`
-- 局域网自测（手机和电脑同一 Wi-Fi）：
-  `cd dist && python3 -m http.server 8080`
-  → GKD 订阅地址填 `http://<电脑局域网IP>:8080/gkd.json5`
+- jsDelivr（主）：`https://fastly.jsdelivr.net/gh/nishishuine/gkd-speed-x2@main/dist/gkd.json5`
+  （`@main` 分支有缓存，更新后最长约 12h 才刷新，可用 `https://purge.jsdelivr.net/gh/nishishuine/gkd-speed-x2@main/dist/gkd.json5` 立即清缓存）
+- jsDelivr 固定版本（即时生效）：`https://fastly.jsdelivr.net/gh/nishishuine/gkd-speed-x2@v2/dist/gkd.json5`
+- raw 备用：`https://raw.githubusercontent.com/nishishuine/gkd-speed-x2/main/dist/gkd.json5`
 
-导入后在 GKD 的「订阅」里应能看到「两倍速自建订阅」，应用列表里只有哔哩哔哩和小红书两条规则。
+更新流程：改 `src/` → `npm run build`（`version` 会自动 +1）→ `git commit && git push`（可顺手 `git tag vN && git push origin vN` 拿一个即时生效的链接）。导入后 GKD「订阅」里应看到「两倍速自建订阅」，只有哔哩哔哩 / 小红书两条规则。
 
 ## 注意
 
