@@ -10,6 +10,8 @@ export default defineGkdSubscription({
   name: '两倍速自建订阅',
   version: 1,
   author: 'larkinli',
+  checkUpdateUrl: './gkd.version.json5',
+  supportUri: 'https://github.com/nishishuine/gkd-speed-x2/issues',
   categories,
   globalGroups: [],
   apps,
